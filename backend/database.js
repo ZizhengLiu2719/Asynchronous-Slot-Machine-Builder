@@ -19,7 +19,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
 })
 
 //create table
-db.seriablize(() => {
+db.serialize(() => {
     db.run('CREATE TABLE IF NOT EXISTS snapshots(id INTEGER PRIMARY KEY AUTOINCREMENT, round INTEGER NOT NULL, pool TEXT NOT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)', (err) => {
         if (err) {
             console.error(err.message);

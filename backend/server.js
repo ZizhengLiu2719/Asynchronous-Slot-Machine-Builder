@@ -6,6 +6,7 @@ const cors = require('cors');
 
 //import the db
 const db = require('./database');
+const items = require('./items');
 
 //2. start the server
 const app = express();
@@ -23,6 +24,35 @@ app.get('/', (req, res) => {
     //we response
     res.send('server is running!');
 })
+
+//new router, get shop item
+app.get('/api/shop', (req, res) => {
+    //get the rounds from the round query, if there is no rounds data, default 1
+    const round = parseInt(req.query.round) || 1;
+
+    //the logic for buying
+    //1-3 rounds: only can buy Tier 1 item
+    //4-6 rounds: can buy Tier 1 and Tier 2 item
+    //7+ rounds: can buy everything
+
+    let maxTier = 1;
+    if (round >= 4) maxTier = 2;
+    if (round >= 7) maxTier = 3;
+
+    //filter all the available Items
+    const availableItems = items.filter(item => item.tier <= maxTier);
+
+    // randomly pick 5 item to the customer
+    const shopOptions = availableItems
+        .sort(() => 0.5 - Math.random()) //randomly reorder the array
+        .slice(0, 5); // only pick the top 5
+
+    res.json({
+        round: round,
+        shop: shopOptions
+    });
+
+});
 
 //case 2: user want to reserve something
 app.post('/api/save-snapshot', (req, res) => {
@@ -52,11 +82,12 @@ app.post('/api/save-snapshot', (req, res) => {
         });
     });
 
-    //last step
-    //let the server listen in the port 3000
-    app.listen(PORT, () => {
-        console.log('the server is ready! url: http://localhost:${PORT}');
-        console.log('waiting for the user..');
-    })
+})
+
+//last step
+//let the server listen in the port 3000
+app.listen(PORT, () => {
+    console.log('the server is ready! url: http://localhost:${PORT}');
+    console.log('waiting for the user..');
 })
 
