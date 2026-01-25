@@ -82,12 +82,56 @@ app.post('/api/save-snapshot', (req, res) => {
         });
     });
 
-})
+});
+
+app.get('/api/match', (req, res) => {
+    const round = parseInt(req.query.round) || 1;
+
+    //try to pick a real enemy from db
+    const sql = `SELECT * FROM snapshots WHERE round = ? ORDER BY RANDOM() LIMIT 1`;
+
+    db.get(sql, [round], (err, row) => {
+        //if something goes wrong
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        //if match the real person
+        if (row) {
+            const opponentPool = JSON.parse(row.pool);
+
+            res.json({
+                type: 'human', //mark as real person
+                name: 'Opponent Player',
+                pool: opponentPool
+            });
+        }
+        //if not find, for instance, you are the first player
+        else {
+            //as a default robot
+            //we randomly fill 20 Tier 1 item into the slot
+            //first, we pick all Tier 1 item from items.js
+            const tier1Items = items.filter(i => i.tier === 1);
+
+            const botPool = [];
+            for (let i = 0; i < 20; i++) {
+                //randomly pick one
+                const randomItem = tier1Items[Math.floor(Math.random() * tier1Items.length)];
+                botPool.push(randomItem);
+            }
+
+            res.json({
+                type: 'bot', //mark as robot
+                name: 'default Bot',
+                pool: botPool
+            });
+        }
+    });
+});
 
 //last step
 //let the server listen in the port 3000
 app.listen(PORT, () => {
-    console.log('the server is ready! url: http://localhost:${PORT}');
+    console.log(`the server is ready! url: http://localhost:${PORT}`);
     console.log('waiting for the user..');
-})
+});
 
