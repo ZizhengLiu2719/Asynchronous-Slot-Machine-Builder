@@ -34,7 +34,7 @@ const items = [
         type: "attack",
         value: 3,
         cost: 3,
-        description: "deal 3 damage. (后续可以做叠加效果)"
+        description: "deal 3 damage. (can be stacked)"
     },
     {
         id: 5,
@@ -46,7 +46,7 @@ const items = [
         description: "heal 4 hp."
     },
 
-    // === Tier 2: 稀有装备 (中期才会刷出来) ===
+    // === Tier 2: rare equipment (will appear in the middle of the game) ===
     {
         id: 6,
         name: "Vampire Fang",
@@ -81,7 +81,7 @@ const items = [
         type: "defense",
         value: 5,
         cost: 3,
-        description: "add 5 shield hp, and反弹 4 点伤害。"
+        description: "add 5 shield hp, and bounce 4 damage."
     },
     {
         id: 10,
@@ -93,7 +93,7 @@ const items = [
         description: "get 2 gold after the battle."
     },
 
-    // === Tier 3: 传说装备 (后期大杀器) ===
+    // === Tier 3: legendary equipment (will appear in the late game) ===
     {
         id: 11,
         name: "Dragon Breath",

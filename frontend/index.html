@@ -1,0 +1,35 @@
+<!-- claim the doc type as HTML5, render the page by this standard -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UFT-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Machine Battler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🎰 Slot Battler</h1>
+            <div class="stats-bar">
+                <span>Rounds: <b id="round-num">1</b></span>
+                <span>Gold: <b id="gold-num">10</b></span>
+                <span>Life: <b id="hp-num">100</b></span>
+            </div>
+        </header>
+        <main id="game-stage">
+            <h2>Connecting Server....</h2>
+        </main>
+
+        <footer>
+            <button id="refresh-btn" class="btn">Refresh the shop($1)</button>
+            <button id="battle-btn" class="btn btn-primary">Start Fighting!></button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
