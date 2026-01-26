@@ -1,77 +1,105 @@
 //define the address of backend
 const API_URL = 'http://localhost:3000/api';
 
+//global state
+let currentRound = 1;
+let currentGold = 10; //default gold
+let myPool = []; //default package， empty
+
 //gather the element from HTML
-const stage = document.getElementById('game-stage');
+const shopContainer = document.getElementById('shop-container');
+const poolContainer = document.getElementById('pool-container');
+const poolCountLabel = document.getElementById('pool-count');
+const goldLabel = document.getElementById('gold-num');
 const refreshBtn = document.getElementById('refresh-btn');
-const battleBtn = document.getElementById('battle-btn');
 
 //core function 1: gather shop data
-async function loadShop(round) {
+async function loadShop() {
+    shopContainer.innerHTML = '<p>loading the items...</p>';
     try {
-        stage.innerHTML = '<p>loading Items....</p>';
-
-        //1.request to backend
-        const response = await fetch(`${API_URL}/shop?round=${round}`);
-
-        //2.convert the receving data into Json type
-        const data = await response.json();
-
-        //3.get the item list
-        const items = data.shop;
-
-        //4.rendering the data for frontend
-        renderShopItems(items);
-    } catch (error) {
-        console.error("fail to connect backend:", error);
-        stage.innerHTML = '<p style="color:red">Server is not running! </p>';
+        const res = await fetch(`${API_URL}/shop?round=${currentRound}`);
+        const data = await res.json();
+        renderShop(data.shop);
+    } catch (err) {
+        console.error(err);
     }
 }
 
-//core fucntion 2: draw the items into the screen
-function renderShopItems(items) {
-    //clear the screen
-    stage.innerHTML = '';
-
-    //create a box for item shop
-    const container = document.createElement('div');
-    container.className = 'shop-container';
-
-    //travel every item in the shop
+function renderShop(items) {
+    shopContainer.innerHTML = '';
     items.forEach(item => {
-        //create card div
         const card = document.createElement('div');
         card.className = 'item-card';
-
-        //fill the contain
         card.innerHTML = `
-            <span class="item-name">${item.name}</span> 
-            <div class="item-desc">${item.description}</div>
-            <div class="item-cost">${item.cost}</div>        
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc" style="font-size:0.7em; color:#666">${item.description}</div>
+            <div class="item-cost">$${item.cost}</div>
         `;
 
-        //add clicking event
-        card.onclick = () => {
-            //wrtie purchase logic later
-        }
+        // 点击购买事件
+        card.onclick = () => buyItem(item);
 
-        //put card into the box
-        container.appendChild(card);
+        shopContainer.appendChild(card);
     });
-
-    //put the box into the screen
-    stage.appendChild(container);
 }
 
-//Game defaultization
-//as long as the page is opened, load first round shop
-loadShop(1);
+//core fucntion 2: draw the items into the screen
+function buyItem(item) {
+    // check 1: enough gold?
+    if (currentGold < item.cost) {
+        alert("You are poor! You don't have enough gold!");
+        return;
+    }
+    // check 2: is the pool full?
+    if (myPool.length >= 20) {
+        alert("The pool is full! You can't put more items!");
+        return;
+    }
+
+    // execute the purchase
+    currentGold -= item.cost; // deduct the gold
+    myPool.push(item);        // put the item into the pool
+
+    // update the UI
+    updateUI();
+}
+
+function updateUI() {
+    // update the gold display
+    goldLabel.innerText = currentGold;
+    poolCountLabel.innerText = myPool.length;
+
+    // redraw the pool
+    poolContainer.innerHTML = '';
+    myPool.forEach((item, index) => {
+        const slot = document.createElement('div');
+        slot.className = 'pool-item';
+        slot.innerText = item.name.split(' ')[0]; // only show the first word of the name, to prevent too long
+        slot.dataset.tier = item.tier; // set the color of the tier
+
+        // click the item in the pool, sell? (for now, just click to delete/sell)
+        slot.onclick = () => {
+            // simple logic: sell at the original price
+            currentGold += item.cost;
+            myPool.splice(index, 1); // remove the item from the array
+            updateUI(); // redraw the pool
+        };
+
+        poolContainer.appendChild(slot);
+    });
+}
 
 //button event
 refreshBtn.onclick = () => {
-    loadShop(1); //reload the shop, and need to add cost gold logic later
-}
+    if (currentGold >= 1) {
+        currentGold -= 1;
+        updateUI();
+        loadShop();
+    } else {
+        alert("You don't have enough gold to refresh!");
+    }
+};
 
-battleBtn.onclick = () => {
-    alert("battle page is not ready yet")
-}
+// start!
+loadShop();
+updateUI();
