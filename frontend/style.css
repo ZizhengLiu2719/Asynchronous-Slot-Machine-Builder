@@ -1,4 +1,6 @@
-/* global settings */
+/* style.css - Complete Version */
+
+/* === Global Settings === */
 body {
     background-color: #2c3e50;
     color: white;
@@ -7,60 +9,112 @@ body {
     justify-content: center;
     margin: 0;
     padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
 }
 
-/* game container: limit the max width, like a phone screen */
+/* === Start Screen (Login) === */
+.start-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #2c3e50;
+    display: flex;
+    /* Flexbox centering */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    /* Always on top */
+}
+
+.game-title {
+    font-size: 3.5rem;
+    color: #f1c40f;
+    text-shadow: 4px 4px #000;
+    margin-bottom: 40px;
+    animation: bounce 2s infinite;
+}
+
+.login-box {
+    background: #34495e;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    border: 2px solid #555;
+}
+
+#username-input {
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 20px;
+    width: 250px;
+    text-align: center;
+    outline: none;
+}
+
+/* === Main Game Container === */
 .game-container {
     width: 100%;
-    max-width: 600px;
+    max-width: 650px;
     background-color: #34495e;
     border-radius: 15px;
-    padding: 20px;
+    padding: 25px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     text-align: center;
+    display: flex;
+    flex-direction: column;
 }
 
-/* top status bar */
+/* === Header & Stats === */
 .stats-bar {
     display: flex;
     justify-content: space-around;
     background: #2c3e50;
-    padding: 10px;
-    border-radius: 8px;
+    padding: 15px;
+    border-radius: 10px;
     margin-bottom: 20px;
     font-size: 1.2rem;
+    border: 1px solid #444;
 }
 
-/* shop area layout (Flexbox) */
+b {
+    color: #f1c40f;
+}
+
+/* === Shop Area === */
 .shop-container {
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    min-height: 200px;
-    /* reserve height */
+    min-height: 180px;
 }
 
-/* item card */
 .item-card {
     background: #ecf0f1;
     color: #2c3e50;
-    width: 120px;
-    padding: 10px;
-    border-radius: 8px;
+    width: 110px;
+    padding: 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.2s;
-    border: 2px solid transparent;
+    transition: all 0.2s;
+    border: 3px solid transparent;
 }
 
 .item-card:hover {
     transform: translateY(-5px);
-    /* mouse hover floating effect */
     border-color: #f1c40f;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 .item-name {
-    font-weight: bold;
+    font-weight: 800;
     font-size: 0.9rem;
     margin-bottom: 5px;
     display: block;
@@ -71,14 +125,163 @@ body {
     font-weight: bold;
 }
 
-/* button style */
-.btn {
-    padding: 10px 20px;
-    border: none;
+/* === Pool Grid === */
+.pool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 10px;
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 120px;
+    border: 1px solid #444;
+}
+
+.pool-item {
+    width: 60px;
+    height: 60px;
+    background-color: #34495e;
+    border: 2px solid #555;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+}
+
+/* Tier Colors */
+.pool-item[data-tier="1"] {
+    border-color: #95a5a6;
+    color: #ecf0f1;
+}
+
+/* Grey */
+.pool-item[data-tier="2"] {
+    border-color: #3498db;
+    color: #3498db;
+}
+
+/* Blue */
+.pool-item[data-tier="3"] {
+    border-color: #f1c40f;
+    color: #f1c40f;
+    background: #4b3b00;
+}
+
+/* Gold */
+
+/* === Battle Stage === */
+.battle-container {
+    animation: fadeIn 0.5s;
+    background: #222;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #f1c40f;
+}
+
+.arena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.fighter-box {
+    width: 45%;
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #444;
+}
+
+.slot-machine {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    background: #000;
+    padding: 4px;
     border-radius: 5px;
+    margin-bottom: 10px;
+    aspect-ratio: 1 / 1;
+}
+
+.slot-cell {
+    background: #34495e;
+    border: 1px solid #555;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    font-weight: bold;
+}
+
+.hp-bar {
+    width: 100%;
+    height: 12px;
+    background: #444;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid #000;
+}
+
+#player-hp-bar {
+    background: #2ecc71;
+    transition: width 0.5s;
+}
+
+#enemy-hp-bar {
+    background: #e74c3c;
+    transition: width 0.5s;
+}
+
+.vs-divider {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #e74c3c;
+    font-style: italic;
+}
+
+.battle-log {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    min-height: 60px;
+    font-family: 'Courier New', monospace;
+    color: #f1c40f;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* === Buttons === */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 1rem;
+    font-weight: bold;
     margin: 5px;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn:disabled {
+    background-color: #7f8c8d;
+    cursor: not-allowed;
 }
 
 .btn-primary {
@@ -91,49 +294,27 @@ body {
     color: white;
 }
 
-/* pool grid layout */
-.pool-grid {
-    display: grid;
-    /* auto fill, each cell minimum 60px */
-    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-    gap: 10px;
-    background: #222;
-    padding: 15px;
-    border-radius: 10px;
-    min-height: 100px;
+/* === Animations === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* small cell in the pool */
-.pool-item {
-    width: 60px;
-    height: 60px;
-    background-color: #34495e;
-    border: 2px solid #555;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    color: #fff;
-    cursor: pointer;
-    overflow: hidden;
-    text-align: center;
-    user-select: none;
-}
+@keyframes bounce {
 
-/* different quality give different color border (optional) */
-.pool-item[data-tier="1"] {
-    border-color: #bdc3c7;
-}
+    0%,
+    100% {
+        transform: translateY(0);
+    }
 
-/* white */
-.pool-item[data-tier="2"] {
-    border-color: #3498db;
+    50% {
+        transform: translateY(-15px);
+    }
 }
-
-/* blue */
-.pool-item[data-tier="3"] {
-    border-color: #f1c40f;
-}
-
-/* gold */

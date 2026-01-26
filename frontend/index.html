@@ -1,29 +1,84 @@
-<!-- claim the doc type as HTML5, render the page by this standard -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UFT-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Slot Machine Battler</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="game-container">
+
+    <div id="start-screen" class="start-container">
+        <h1 class="game-title">🎰 Slot Battler ⚔️</h1>
+        <div class="login-box">
+            <input type="text" id="username-input" placeholder="Enter Hero Name..." maxlength="12">
+            <button id="login-btn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">START GAME</button>
+        </div>
+    </div>
+
+    <div id="main-game" class="game-container" style="display: none;">
+
         <header>
             <h1>🎰 Slot Battler</h1>
+
+            <div style="margin-bottom: 10px; color: #f1c40f;">Player: <b id="player-name-display">Guest</b></div>
+
             <div class="stats-bar">
                 <span>Rounds: <b id="round-num">1</b></span>
                 <span>Gold: <b id="gold-num">10</b></span>
-                <span>Life: <b id="hp-num">100</b></span>
+                <span>Lives: <b id="life-num">3</b></span>
             </div>
         </header>
+
+        <div id="battle-stage" class="battle-container" style="display: none;">
+
+            <div class="battle-header">
+                <h2>⚔️ Battle Phase ⚔️</h2>
+                <p>VS <span id="enemy-name" style="color: red;">Unknown Enemy</span></p>
+            </div>
+
+            <div class="arena">
+
+                <div class="fighter-box">
+                    <h3>YOU</h3>
+                    <div class="slot-machine" id="player-slots">
+                    </div>
+                    <div class="hp-bar">
+                        <div id="player-hp-bar" style="width: 100%;"></div>
+                    </div>
+                    <p>HP: <span id="battle-player-hp">100</span></p>
+                </div>
+
+                <div class="vs-divider">VS</div>
+
+                <div class="fighter-box">
+                    <h3>ENEMY</h3>
+                    <div class="slot-machine" id="enemy-slots">
+                    </div>
+                    <div class="hp-bar">
+                        <div id="enemy-hp-bar" style="width: 100%;"></div>
+                    </div>
+                    <p>HP: <span id="battle-enemy-hp">100</span></p>
+                </div>
+
+            </div>
+
+            <div class="battle-controls">
+                <div id="battle-log" class="battle-log">Ready to fight...</div>
+                <button id="spin-btn" class="btn btn-primary" style="font-size: 1.2rem;">🎰 SPIN 🎰</button>
+            </div>
+
+        </div>
+
         <main id="game-stage">
 
             <h3>🛒 Shop (Click to buy)</h3>
             <div id="shop-container" class="shop-container"></div>
+
             <hr style="margin: 20px 0; border-color: #555;">
+
             <h3>🎒 My building Pool(<span id="pool-count">0</span>/20)</h3>
             <div id="pool-container" class="pool-grid"></div>
         </main>

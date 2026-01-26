@@ -25,6 +25,27 @@ app.get('/', (req, res) => {
     res.send('server is running!');
 })
 
+// backend/server.js (Add this before /api/shop)
+
+// === API: Register User / Start Game ===
+app.post('/api/start', (req, res) => {
+    const { username } = req.body;
+
+    if (!username) {
+        return res.status(400).json({ error: "Username is required" });
+    }
+
+    // Insert user into DB (IGNORE means if name exists, just skip error)
+    const sql = `INSERT OR IGNORE INTO users (username) VALUES (?)`;
+
+    db.run(sql, [username], function (err) {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        res.json({ message: "User registered", username: username });
+    });
+});
+
 //new router, get shop item
 app.get('/api/shop', (req, res) => {
     //get the rounds from the round query, if there is no rounds data, default 1
@@ -55,33 +76,28 @@ app.get('/api/shop', (req, res) => {
 });
 
 //case 2: user want to reserve something
-app.post('/api/save-snapshot', (req, res) => {
-    //1.break the package of request, to check round and pool
-    const { round, pool } = req.body;
+// backend/server.js (Modify this existing route)
 
-    //2.check if the package is empty or not
+app.post('/api/save-snapshot', (req, res) => {
+    // We now receive 'username' as well
+    const { round, pool, username } = req.body;
+
     if (!round || !pool) {
-        return res.status(400).json({ error: 'there is no round and pool' });
+        return res.status(400).json({ error: 'Missing data' });
     }
 
-    //3.ready to put data into db
-    const sql = 'INSERT INTO snapshots (round, pool) VALUES (?, ?)';
-
-    //convert the pool into string array
+    // Save username into the snapshot so opponents can see it
+    const sql = 'INSERT INTO snapshots (round, pool, username) VALUES (?, ?, ?)';
     const poolString = JSON.stringify(pool);
+    // Use "Unknown" if no username provided
+    const safeName = username || "Unknown Player";
 
-    //4. writing in the db
-    db.run(sql, [round, poolString], function (err) {
+    db.run(sql, [round, poolString, safeName], function (err) {
         if (err) {
-            //the case that database broke when writing
             return res.status(500).json({ error: err.message });
         }
-        res.json({
-            message: "succuss!",
-            id: this.lastID
-        });
+        res.json({ message: "Snapshot saved", id: this.lastID });
     });
-
 });
 
 app.get('/api/match', (req, res) => {
@@ -98,10 +114,9 @@ app.get('/api/match', (req, res) => {
         //if match the real person
         if (row) {
             const opponentPool = JSON.parse(row.pool);
-
             res.json({
-                type: 'human', //mark as real person
-                name: 'Opponent Player',
+                type: 'human',
+                name: row.username || 'Unknown Player', // Send the real name!
                 pool: opponentPool
             });
         }
